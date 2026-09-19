@@ -6,9 +6,11 @@ import { profile } from "@/lib/data";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
-  { id: "timeline", label: "Path" },
+  { id: "services", label: "Services" },
   { id: "skills", label: "Stack" },
   { id: "projects", label: "Work" },
+  { id: "process", label: "Process" },
+  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -45,7 +47,7 @@ export default function Navbar() {
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan/30 bg-cyan/10 font-mono text-sm text-cyan">
             SK
           </span>
-          <span className="hidden sm:inline">Sheharyar Khan</span>
+          <span className="hidden sm:inline">{profile.brand}</span>
         </a>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -67,7 +69,7 @@ export default function Navbar() {
             download
             className="focus-ring group relative overflow-hidden rounded-full border border-cyan/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-cyan transition-colors hover:text-void"
           >
-            <span className="relative z-10">Download Resume</span>
+            <span className="relative z-10">Download CV</span>
             <span className="absolute inset-0 -z-0 origin-left scale-x-0 bg-cyan transition-transform duration-300 group-hover:scale-x-100" />
           </a>
         </div>
@@ -114,7 +116,7 @@ export default function Navbar() {
                   download
                   className="focus-ring inline-block rounded-full border border-cyan/40 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-cyan"
                 >
-                  Download Resume
+                  Download CV
                 </a>
               </li>
             </ul>

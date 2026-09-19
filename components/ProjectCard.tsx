@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FiGithub, FiExternalLink } from "react-icons/fi";
+import { FiGithub, FiExternalLink, FiDownload } from "react-icons/fi";
 import type { Project } from "@/lib/data";
 
 export default function ProjectCard({
@@ -35,7 +35,10 @@ export default function ProjectCard({
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-xl font-semibold text-ink">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-violet">
+          {project.category}
+        </p>
+        <h3 className="mt-1 font-display text-xl font-semibold text-ink">
           {project.title}
         </h3>
         <p className="mt-1 text-sm text-cyan">{project.tagline}</p>
@@ -63,9 +66,16 @@ export default function ProjectCard({
           ))}
         </ul>
 
-        <div className="mt-6 flex items-center gap-3 pt-2">
-          <ProjectLink href={project.githubUrl} available={project.hasRepo} icon={<FiGithub size={15} />} label="Code" />
-          <ProjectLink href={project.liveUrl} available={project.hasLiveDemo} icon={<FiExternalLink size={15} />} label="Live Demo" />
+        <div className="mt-6 flex flex-wrap items-center gap-3 pt-2">
+          {project.hasLiveDemo && (
+            <ProjectLink href={project.liveUrl} available icon={<FiExternalLink size={15} />} label="Live Site" />
+          )}
+          {project.hasApk && (
+            <ProjectLink href={project.apkUrl} available icon={<FiDownload size={15} />} label="Download APK" download />
+          )}
+          {project.hasRepo && (
+            <ProjectLink href={project.githubUrl} available icon={<FiGithub size={15} />} label="Code" />
+          )}
         </div>
       </div>
     </motion.article>
@@ -77,16 +87,18 @@ function ProjectLink({
   available,
   icon,
   label,
+  download,
 }: {
   href: string;
   available: boolean;
   icon: React.ReactNode;
   label: string;
+  download?: boolean;
 }) {
   if (!available) {
     return (
       <span
-        title="Repository link coming soon"
+        title="Link coming soon"
         className="focus-ring flex cursor-not-allowed items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-faint"
       >
         {icon} {label} · Soon
@@ -96,8 +108,9 @@ function ProjectLink({
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noreferrer"
+      target={download ? undefined : "_blank"}
+      rel={download ? undefined : "noreferrer"}
+      download={download}
       className="focus-ring flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink transition-colors hover:border-cyan/50 hover:text-cyan"
     >
       {icon} {label}

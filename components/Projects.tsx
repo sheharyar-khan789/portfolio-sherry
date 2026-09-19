@@ -6,7 +6,7 @@ import SectionHeading from "./ui/SectionHeading";
 import ProjectCard from "./ProjectCard";
 import { projects } from "@/lib/data";
 
-const FILTERS = ["All", "React Native", "Firebase", "React", "HTML"] as const;
+const FILTERS = ["All", "Next.js", "React Native", "Firebase", "Web App"] as const;
 
 export default function Projects() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
@@ -21,9 +21,9 @@ export default function Projects() {
       <div className="container-px">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
-            eyebrow="04 · Selected Work"
-            title="Projects built end to end."
-            description="Each one shipped, not just prototyped — from interface down to backend and deployment."
+            eyebrow="Selected Work"
+            title="Real projects, live and shipped."
+            description="Each one built end to end — from interface down to deployment, for real businesses."
           />
 
           <div

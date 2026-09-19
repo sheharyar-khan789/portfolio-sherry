@@ -29,17 +29,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s · ${profile.name}`,
+    template: `%s · ${profile.brand}`,
   },
   description: siteConfig.description,
   keywords: [
-    "Sheharyar Khan",
-    "React Native Developer",
-    "AI Engineer",
-    "Machine Learning",
-    "Software Developer Pakistan",
-    "BSIT",
-    "Portfolio",
+    "SK Web Studio",
+    "web developer Pakistan",
+    "website development Jhelum",
+    "business website development",
+    "restaurant website development",
+    "school management system",
+    "React Native developer",
+    "Next.js developer",
   ],
   authors: [{ name: profile.name }],
   creator: profile.name,
@@ -48,13 +49,13 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     title: siteConfig.title,
     description: siteConfig.description,
-    siteName: profile.name,
+    siteName: profile.brand,
     images: [
       {
         url: "/images/og-cover.webp",
         width: 1408,
         height: 768,
-        alt: `${profile.name} — Portfolio`,
+        alt: `${profile.brand} — Web Developer, Digital Solutions`,
       },
     ],
   },
@@ -86,17 +87,22 @@ export default function RootLayout({
 }) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    jobTitle: profile.role,
+    "@type": "ProfessionalService",
+    name: profile.brand,
+    founder: profile.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    email: `mailto:${profile.email}`,
-    sameAs: [profile.github, profile.linkedin],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: profile.education.institution,
+    email: profile.email,
+    telephone: profile.phone,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: profile.location,
     },
+    sameAs: [
+      profile.github,
+      profile.linkedin,
+      ...profile.socials.map((s) => s.url),
+    ],
   };
 
   return (

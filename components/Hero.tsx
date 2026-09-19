@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { profile } from "@/lib/data";
 import { FiArrowDown, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 
 const HeroScene = dynamic(() => import("./HeroScene"), {
   ssr: false,
@@ -51,7 +52,7 @@ export default function Hero() {
           transition={{ duration: 0.6 }}
           className="eyebrow mb-6"
         >
-          Portfolio — {profile.education.institution}
+          {profile.brand} — {profile.role}
         </motion.p>
 
         <motion.h1
@@ -60,7 +61,7 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="max-w-3xl font-display text-[clamp(2.75rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-tight text-ink"
         >
-          Sheharyar Khan
+          Modern websites for businesses.
         </motion.h1>
 
         <motion.div
@@ -95,19 +96,28 @@ export default function Hero() {
           className="mt-10 flex flex-wrap items-center gap-4"
         >
           <a
-            href="#projects"
+            href="#contact"
             className="focus-ring group relative overflow-hidden rounded-full bg-cyan px-7 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-void transition-transform hover:scale-[1.02]"
           >
-            View Work
+            Start a Project
           </a>
           <a
-            href="#contact"
+            href="#projects"
             className="focus-ring rounded-full border border-line px-7 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-colors hover:border-cyan/50 hover:text-cyan"
           >
-            Get in Touch
+            View My Work
           </a>
 
           <div className="ml-1 flex items-center gap-4 pl-2 text-ink-muted">
+            <a
+              href={`https://wa.me/${profile.whatsappNumber}?text=${encodeURIComponent(profile.whatsappMessage)}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Message on WhatsApp"
+              className="focus-ring transition-colors hover:text-cyan"
+            >
+              <FaWhatsapp size={19} />
+            </a>
             <a
               href={profile.github}
               target="_blank"
