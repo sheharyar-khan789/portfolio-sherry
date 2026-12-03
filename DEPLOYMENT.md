@@ -1,39 +1,55 @@
-# Deployment Guide
+# Deployment
 
-## Deploy to Vercel (recommended)
+The site is deployed on Vercel from the `main` branch of
+`github.com/sheharyar-khan789/portfolio-sherry`. Pushing to `main` deploys to production; other branches get
+preview URLs.
 
-1. Push this project to a new GitHub repository:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit — portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Framework preset: **Next.js** (auto-detected). No environment variables are required for the base site.
-4. Click **Deploy**. Vercel will run `npm install` and `npm run build` automatically.
-5. Once live, update `siteConfig.url` in `lib/data.ts` to your real Vercel URL (or custom domain), commit, and redeploy — this keeps Open Graph tags and the sitemap accurate.
+## 1. Configure the contact form (required for the form to send email)
 
-## Custom domain
+1. Create a free account at <https://resend.com> and an API key at <https://resend.com/api-keys>.
+2. In Vercel → **portfolio-sherry → Settings → Environment Variables**, add for *Production* (and *Preview* if you
+   want to test there):
 
-In your Vercel project → **Settings → Domains**, add your domain and follow the DNS instructions Vercel provides (usually a single `A`/`CNAME` record).
+   | Name | Value |
+   |---|---|
+   | `RESEND_API_KEY` | the key from step 1 |
+   | `CONTACT_TO_EMAIL` | the inbox that should receive inquiries |
+   | `CONTACT_FROM_EMAIL` | *optional* — e.g. `SK Web Studio <hello@yourdomain.com>` |
 
-## Local production build
+3. **Sender address.** Without `CONTACT_FROM_EMAIL`, Resend's test sender `onboarding@resend.dev` is used, which can
+   only deliver to the email address of your own Resend account — so set `CONTACT_TO_EMAIL` to that address. To send
+   from your own domain, verify the domain in Resend (Domains → Add) and set `CONTACT_FROM_EMAIL`.
+4. Redeploy (Deployments → ⋯ → Redeploy) so the new variables are picked up.
+5. Test: submit the form on the live site. You should see "Message sent" and receive the email. If you see the
+   yellow "could not be sent" panel, check **Vercel → Logs** for lines starting with `[contact]`.
+
+## 2. Deploy
 
 ```bash
-npm run build
-npm run start
+git checkout main
+git merge redesign/professional-portfolio
+git push origin main
 ```
 
-> Note: `npm run build` requires internet access to fetch the Google Fonts (Space Grotesk, Inter, JetBrains Mono) used via `next/font/google`. This is normal — it happens automatically on Vercel and on any machine with a regular internet connection. If you ever need to build somewhere fully offline, swap the `next/font/google` imports in `app/layout.tsx` for self-hosted font files via `next/font/local`.
+Or open a pull request from `redesign/professional-portfolio` and merge it on GitHub; Vercel builds the preview
+automatically.
 
-## Before you go live — checklist
+## 3. Custom domain (optional)
 
-- [ ] Add real GitHub repo URLs in `lib/data.ts` and flip `hasRepo: true`
-- [ ] Add live demo URLs where available and flip `hasLiveDemo: true`
-- [ ] Confirm your GitHub username in `profile.github` (currently unconfirmed — see comment in `lib/data.ts`)
-- [ ] Wire up EmailJS or Resend for the contact form (optional — mailto fallback works without it)
-- [ ] Update `siteConfig.url` to your final domain
-- [ ] Replace `public/Sheharyar_Khan_CV.pdf` whenever your résumé updates
+Vercel → Settings → Domains → add the domain and follow the DNS instructions. Then update `siteConfig.url` in
+`lib/data.ts` so canonical URLs, Open Graph tags, the sitemap and structured data use it.
+
+## Local production check
+
+```bash
+npm ci
+npm run typecheck && npm run lint && npm test && npm run build
+npm start
+```
+
+## Before go-live checklist
+
+- [ ] Contact form env vars set and a test inquiry received
+- [ ] `profile.email` and `profile.linkedin` in `lib/data.ts` are the ones you want public
+- [ ] `public/Shaharyar_Khan_CV.pdf` is your current CV
+- [ ] Submit `https://<your-domain>/sitemap.xml` in Google Search Console

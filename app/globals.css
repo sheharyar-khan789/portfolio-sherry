@@ -2,115 +2,146 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
-  color-scheme: dark;
-}
-
-* {
-  scroll-behavior: auto;
-}
-
-html {
-  background: #05070d;
-}
-
-body {
-  background: #05070d;
-  color: #eaf2ff;
-  font-family: var(--font-body);
-  overflow-x: hidden;
-}
-
-/* Custom scrollbar — thin, glowing thread to match the site's motif */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #05070d;
-}
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #4fe3ff, #8b6bff);
-  border-radius: 4px;
-}
-
-::selection {
-  background: rgba(79, 227, 255, 0.25);
-  color: #eaf2ff;
-}
-
-/* Respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+@layer base {
+  :root {
+    color-scheme: light;
   }
-}
-
-@layer utilities {
-  .text-gradient {
-    background: linear-gradient(120deg, #eaf2ff 30%, #4fe3ff 65%, #b39cff 100%);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
   }
-
-  .glass {
-    background: rgba(13, 20, 36, 0.55);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(79, 227, 255, 0.12);
+  body {
+    @apply bg-white font-sans text-body antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
-
-  .glass-strong {
-    background: rgba(13, 20, 36, 0.78);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(79, 227, 255, 0.16);
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
   }
-
-  .grid-bg {
-    background-image: var(--tw-bg-grid);
+  p {
+    text-wrap: pretty;
   }
-
-  .eyebrow {
-    font-family: var(--font-mono);
-    letter-spacing: 0.28em;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    color: #4fe3ff;
+  ::selection {
+    background: #dbe3ff;
+    color: #0a0f1c;
   }
-
-  .section-pad {
-    padding-top: clamp(5rem, 10vw, 8rem);
-    padding-bottom: clamp(5rem, 10vw, 8rem);
-  }
-
-  .container-px {
-    padding-left: clamp(1.25rem, 5vw, 6rem);
-    padding-right: clamp(1.25rem, 5vw, 6rem);
-  }
-
-  .focus-ring {
-    outline: none;
-  }
-  .focus-ring:focus-visible {
-    outline: 2px solid #4fe3ff;
+  :focus-visible {
+    outline: 2px solid #2f54eb;
     outline-offset: 3px;
     border-radius: 4px;
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10;
+  }
+  .section {
+    @apply py-24 sm:py-28 lg:py-32;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-brand;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-brand;
+  }
+  .h-section {
+    @apply text-[2.1rem] font-semibold leading-[1.08] sm:text-[2.75rem] lg:text-[3.1rem];
+    letter-spacing: -0.035em;
+  }
+  .lead {
+    @apply text-[1.075rem] leading-relaxed text-body sm:text-[1.15rem];
+  }
+  .btn {
+    @apply inline-flex min-h-[2.9rem] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[0.95rem] font-medium transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-white shadow-float hover:-translate-y-px hover:bg-[#1a2236];
+  }
+  .btn-brand {
+    @apply btn bg-brand text-white shadow-glow hover:-translate-y-px hover:bg-brand-ink;
+  }
+  .btn-secondary {
+    @apply btn border border-line-strong bg-white text-ink hover:-translate-y-px hover:border-ink;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/20 text-white hover:border-white/60 hover:bg-white/5;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-lift;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[0.8rem] font-medium text-body;
+  }
+  .link-underline {
+    @apply underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-brand;
+  }
+  .field {
+    @apply block w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-[0.95rem] text-ink transition placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
+  }
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(100deg, #2f54eb 10%, #6e56cf 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-grid {
+    background-image: linear-gradient(to right, rgba(10, 15, 28, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 15, 28, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-dark {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-fade {
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+  }
+  .mask-x {
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+/* Scroll reveal: elements start hidden only once JS has marked the document ready. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

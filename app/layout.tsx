@@ -1,127 +1,91 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import CursorGlow from "@/components/CursorGlow";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import RevealObserver from "@/components/RevealObserver";
 import { profile, siteConfig } from "@/lib/data";
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
+// Geist (SIL Open Font License), self-hosted Latin subset — keeps the build independent of Google Fonts.
+const sans = localFont({
+  src: [{ path: "./fonts/geist.woff2", weight: "400 700", style: "normal" }],
+  variable: "--font-sans",
   display: "swap",
-  weight: ["500", "600", "700"],
+  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"],
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const mono = localFont({
+  src: [{ path: "./fonts/geist-mono.woff2", weight: "400 500", style: "normal" }],
   variable: "--font-mono",
   display: "swap",
-  weight: ["400", "500"],
+  fallback: ["ui-monospace", "SFMono-Regular", "Consolas", "monospace"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s · ${profile.brand}`,
+    template: `%s · ${profile.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "SK Web Studio",
-    "web developer Pakistan",
-    "website development Jhelum",
-    "business website development",
-    "restaurant website development",
-    "school management system",
-    "React Native developer",
-    "Next.js developer",
-  ],
-  authors: [{ name: profile.name }],
+  applicationName: profile.brand,
+  authors: [{ name: profile.name, url: siteConfig.url }],
   creator: profile.name,
+  keywords: [
+    "Shaharyar Khan",
+    "SK Web Studio",
+    "full-stack developer",
+    "Next.js developer",
+    "TypeScript developer",
+    "Firebase developer",
+    "school management system",
+    "web application development",
+    "e-commerce development",
+    "AI automation",
+    "Pakistan",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: siteConfig.url,
+    locale: "en_US",
+    url: "/",
+    siteName: `${profile.name} · ${profile.brand}`,
     title: siteConfig.title,
     description: siteConfig.description,
-    siteName: profile.brand,
-    images: [
-      {
-        url: "/images/og-cover.webp",
-        width: 1408,
-        height: 768,
-        alt: `${profile.brand} — Web Developer, Digital Solutions`,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/images/og-cover.webp"],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  icons: {
-    icon: "/favicon.svg",
-  },
+  robots: { index: true, follow: true },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05070D",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: profile.brand,
-    founder: profile.name,
-    description: siteConfig.description,
-    url: siteConfig.url,
-    email: profile.email,
-    telephone: profile.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: profile.location,
-    },
-    sameAs: [
-      profile.github,
-      profile.linkedin,
-      ...profile.socials.map((s) => s.url),
-    ],
-  };
-
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Enables scroll-reveal styles only when JavaScript runs, so content is never hidden without it. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
         <a
-          href="#main-content"
-          className="fixed left-4 top-4 z-[100] -translate-y-24 focus-visible:translate-y-0 focus-ring rounded bg-cyan px-4 py-2 text-void font-semibold transition-transform"
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
-        <SmoothScroll>
-          <CursorGlow />
-          {children}
-        </SmoothScroll>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <RevealObserver />
       </body>
     </html>
   );
