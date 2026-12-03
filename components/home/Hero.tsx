@@ -6,7 +6,7 @@ import { Arrow, BrowserFrame, PhoneFrame } from "../ui";
 export default function Hero() {
   const allied = getProject("allied-school-management-system")!;
   const shoes = getProject("italian-shoes")!;
-  const power = getProject("pakistan-electricity-calculator")!;
+  const venue = getProject("sadiq-pearl-marquee")!;
 
   return (
     <section aria-labelledby="hero-title" className="relative -mt-[4.25rem] overflow-hidden pt-[4.25rem]">
@@ -67,7 +67,7 @@ export default function Hero() {
             sizes="190px"
           />
           <PhoneFrame
-            shot={power.mobile!}
+            shot={venue.mobile!}
             className="absolute -bottom-14 -left-16 hidden w-[170px] -rotate-[4deg] lg:block"
             sizes="170px"
           />
@@ -80,18 +80,10 @@ export default function Hero() {
             <p className="mt-1.5 text-[0.9rem] font-semibold leading-snug text-ink">Allied School Management System</p>
             <p className="mt-1 font-mono text-[0.7rem] text-muted">dhoriacampus.com</p>
           </div>
-          <div className="absolute -right-8 top-10 hidden w-56 rounded-xl border border-line bg-white/95 p-4 text-left shadow-float backdrop-blur lg:block">
-            <p className="text-[0.75rem] font-medium text-brand">Built in</p>
-            <ul className="mt-2 space-y-1.5 text-[0.82rem] text-ink">
-              <li className="flex gap-2"><span className="text-brand">✓</span> 4 role-based portals</li>
-              <li className="flex gap-2"><span className="text-brand">✓</span> Emulator-tested security rules</li>
-              <li className="flex gap-2"><span className="text-brand">✓</span> Automated tests in CI</li>
-            </ul>
-          </div>
         </div>
         <p className="mx-auto mt-16 max-w-5xl text-center text-xs text-muted sm:mt-20">
           Allied admin dashboard shown with sample data from a local demo · phones show the live Italian Shoes and
-          Pakistan Electricity Calculator sites
+          Sadiq Pearl Marquee sites
         </p>
       </div>
     </section>

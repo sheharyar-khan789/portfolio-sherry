@@ -59,8 +59,9 @@ export default function About() {
               </p>
               <p>
                 That has meant a school platform that runs admissions, attendance, exams and fees with separate
-                portals for staff, students and parents; an online store whose prices can&apos;t be tampered with in
-                the browser; and an internal system that qualifies leads on evidence rather than guesswork.
+                portals for staff, students and parents; a wedding venue&apos;s booking, payments and event-operations
+                system; an online store whose prices can&apos;t be tampered with in the browser; and an internal
+                system that qualifies leads on evidence rather than guesswork.
               </p>
               <p>
                 I care about what matters after launch — who can see what, whether the numbers are right, whether

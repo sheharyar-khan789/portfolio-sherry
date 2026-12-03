@@ -8,8 +8,19 @@ import { Arrow, BrowserFrame, Check, ExternalArrow, PhoneFrame, SectionHeader, S
 
 export function alliedTabs(p: Project): TabShot[] {
   const label = (src: string) =>
-    /login/.test(src) ? "Sign-in" : /classes/.test(src) ? "Classes" : /attendance/.test(src) ? "Attendance" : /fees/.test(src) ? "Fees" : "Screen";
-  return [{ ...p.cover!, label: "Dashboard" }, ...p.gallery.map((g) => ({ ...g, label: label(g.src) }))];
+    /admin\.webp$/.test(src)
+      ? "Admin panel"
+      : /login/.test(src)
+      ? "Sign-in"
+      : /classes/.test(src)
+      ? "Classes"
+      : /attendance/.test(src)
+      ? "Attendance"
+      : /fees/.test(src)
+      ? "Fees"
+      : "Screen";
+  const first = p.tier === "flagship" ? "Dashboard" : "Website";
+  return [{ ...p.cover!, label: first }, ...p.gallery.map((g) => ({ ...g, label: label(g.src) }))];
 }
 
 export default function Work() {
@@ -97,9 +108,14 @@ export default function Work() {
           <div data-reveal className="flex items-end justify-between gap-4">
             <h3 className="text-[1.6rem] font-semibold tracking-[-0.03em]">More projects</h3>
           </div>
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
             {more.map((p, i) => (
-              <li key={p.slug} data-reveal style={{ ["--reveal-delay" as string]: `${i * 70}ms` }} className="group relative min-w-0">
+              <li
+                key={p.slug}
+                data-reveal
+                style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
+                className={`group relative min-w-0 ${more.length === 5 ? (i < 2 ? "lg:col-span-3" : "lg:col-span-2") : "lg:col-span-2"}`}
+              >
                 <div className="card card-hover h-full overflow-hidden">
                   <div className="relative aspect-[16/11] overflow-hidden border-b border-line bg-canvas">
                     {p.cover ? (

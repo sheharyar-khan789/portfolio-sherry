@@ -1,49 +1,37 @@
+import Link from "next/link";
 import { stats } from "@/lib/data";
 import CountUp from "../CountUp";
 
+// Organisations and products the work was delivered for — each links to its case study.
 const CLIENTS = [
-  { name: "Allied School", sub: "Dhoria Campus" },
-  { name: "Italian Shoes", sub: "Footwear retail" },
-  { name: "Master Photos", sub: "Photo & film studio" },
-  { name: "Mr. Foodie", sub: "Restaurant" },
-  { name: "AutoFixHub", sub: "Automotive knowledge" },
-  { name: "PK Electricity", sub: "Public utility tool" },
-  { name: "SpiceVilla", sub: "Food ordering app" },
+  { name: "Allied School", sub: "Dhoria Campus", slug: "allied-school-management-system" },
+  { name: "Sadiq Pearl", sub: "Marquee", slug: "sadiq-pearl-marquee" },
+  { name: "Italian Shoes", sub: "Footwear retail", slug: "italian-shoes" },
+  { name: "Master Photos", sub: "Photo & film studio", slug: "master-photos" },
+  { name: "Mr. Foodie", sub: "Restaurant", slug: "mr-foodie" },
+  { name: "AutoFixHub", sub: "Automotive", slug: "autofixhub" },
 ];
 
 export default function Proof() {
   return (
-    <section aria-label="Clients and proof points" className="border-y border-line bg-canvas/60">
-      <div className="container-page py-12">
-        <p className="text-center text-[0.82rem] font-medium text-muted">
-          Software delivered for schools, retailers, studios and restaurants
-        </p>
-        <div className="mask-x mt-7 overflow-hidden">
-          <ul className="flex w-max animate-marquee gap-4 hover:[animation-play-state:paused]">
-            {[...CLIENTS, ...CLIENTS].map((c, i) => (
-              <li
-                key={i}
-                aria-hidden={i >= CLIENTS.length || undefined}
-                className="flex min-w-[13rem] items-center gap-3 rounded-xl border border-line bg-white px-4 py-3 shadow-card"
-              >
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink text-[0.72rem] font-semibold text-white">
-                  {c.name
-                    .split(" ")
-                    .map((w) => w[0])
-                    .join("")
-                    .slice(0, 2)}
+    <section aria-label="Clients and proof points" className="border-y border-line">
+      <div className="container-page py-10">
+        <p className="text-center text-[0.8rem] font-medium uppercase tracking-[0.14em] text-muted">Built for</p>
+        <ul className="mt-6 grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+          {CLIENTS.map((c) => (
+            <li key={c.name} className="text-center">
+              <Link href={`/work/${c.slug}`} className="group inline-block">
+                <span className="block text-[1.15rem] font-semibold tracking-[-0.02em] text-ink/80 transition-colors group-hover:text-ink">
+                  {c.name}
                 </span>
-                <span className="text-left leading-tight">
-                  <span className="block text-[0.95rem] font-semibold text-ink">{c.name}</span>
-                  <span className="block text-[0.75rem] text-muted">{c.sub}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+                <span className="block text-[0.78rem] text-muted">{c.sub}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className="border-t border-line bg-white">
+      <div className="border-t border-line bg-canvas/50">
         <dl className="container-page grid grid-cols-2 lg:grid-cols-4">
           {stats.map((s, i) => (
             <div

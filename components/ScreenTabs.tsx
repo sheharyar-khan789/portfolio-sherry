@@ -52,12 +52,13 @@ export default function ScreenTabs({ shots, dark = false, sizes, priority = fals
         ))}
       </div>
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`}>
-        <div className="grid grid-cols-1">
+        {/* The active screen sets the height; the others are stacked on top, invisible, for a cross-fade. */}
+        <div className="relative">
           {shots.map((s, i) => (
             <div
               key={s.src}
               aria-hidden={active !== i}
-              className={`[grid-area:1/1] transition-opacity duration-500 ${active === i ? "opacity-100" : "pointer-events-none opacity-0"}`}
+              className={`transition-opacity duration-500 ${active === i ? "relative opacity-100" : "pointer-events-none absolute inset-x-0 top-0 opacity-0"}`}
             >
               <BrowserFrame shot={s} sizes={sizes} priority={priority && i === 0} />
             </div>

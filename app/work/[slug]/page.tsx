@@ -68,7 +68,7 @@ export default function CaseStudy({ params }: Props) {
     { label: p.client ? "Client" : "Status", value: p.client ?? p.status },
   ];
 
-  const isAllied = p.tier === "flagship";
+  const tabbed = Boolean(p.cover && p.gallery.length > 0);
 
   return (
     <article>
@@ -142,7 +142,7 @@ export default function CaseStudy({ params }: Props) {
       {/* Visual */}
       <div className="container-page">
         <div className="relative mx-auto max-w-6xl">
-          {isAllied ? (
+          {tabbed ? (
             <div className="rounded-[1.75rem] bg-night p-4 sm:p-8">
               <ScreenTabs shots={alliedTabs(p)} dark priority sizes="(min-width: 1216px) 1100px, 100vw" />
             </div>
@@ -182,7 +182,7 @@ export default function CaseStudy({ params }: Props) {
           </div>
           <p className="max-w-sm text-[0.9rem] text-muted">{p.verifiedBy}</p>
         </div>
-        <div className={`mt-10 grid gap-5 ${p.features.length > 1 ? "md:grid-cols-2" : ""} ${p.features.length > 4 ? "xl:grid-cols-3" : ""}`}>
+        <div className={`mt-10 grid gap-5 ${p.features.length > 1 ? "md:grid-cols-2" : ""} ${p.features.length === 3 || p.features.length > 4 ? "xl:grid-cols-3" : ""}`}>
           {p.features.map((g, i) => (
             <div key={g.title} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }} className="card p-7">
               <h3 className="text-[1.1rem] font-semibold">{g.title}</h3>

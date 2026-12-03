@@ -222,6 +222,86 @@ export const projects: Project[] = [
     tier: "flagship",
   },
   {
+    slug: "sadiq-pearl-marquee",
+    title: "Sadiq Pearl Marquee",
+    kind: "Venue website, booking system and admin panel",
+    summary:
+      "A wedding and event venue's website with online booking requests, a customer portal and an admin panel for bookings, payments, quotations and event operations.",
+    year: "2026",
+    role: "Design and full-stack development",
+    status: "Live",
+    client: "Sadiq Pearl Marquee, Sarai Alamgir",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Firebase Auth", "Cloud Firestore", "Firebase Storage", "pdf-lib", "Vercel"],
+    links: [{ label: "Live site", href: "https://www.sadiqpearlmarquee.com", kind: "live" }],
+    cover: {
+      src: "/images/work/sadiq-pearl.webp",
+      alt: "Sadiq Pearl Marquee website hero with the venue name, booking buttons and a stage décor video",
+      caption: "Home page with a video of the venue's stage décor",
+      source: "sadiqpearlmarquee.com",
+      width: W,
+      height: H,
+    },
+    mobile: { src: "/images/work/sadiq-pearl-mobile.webp", alt: "Sadiq Pearl Marquee website on a phone", caption: "Home page on mobile", source: "sadiqpearlmarquee.com", width: 585, height: 1266 },
+    highlights: ["Double bookings prevented on the server", "Quotations and receipts as PDFs", "Admin panel with a full audit trail"],
+    gallery: [
+      {
+        src: "/images/work/sadiq-pearl-admin.webp",
+        alt: "Sadiq Pearl admin dashboard with new booking requests, today's Day and Night events and pending counts",
+        caption: "Admin dashboard — test environment with sample bookings",
+        source: "admin panel · test data",
+        width: 1280,
+        height: 1000,
+      },
+    ],
+    problem:
+      "Bookings for the venue were taken over the phone and WhatsApp. Date clashes, advance payments and event preparation were tracked by hand, and customers had no way to see availability or follow the status of their booking.",
+    solution:
+      "A public website that presents the venue, menus and gallery, connected to a booking system. Customers see free dates and Day / Night slots and send requests; the server allows only one booking per date, hall and slot. A Super Admin panel runs bookings, the calendar, payments, quotations, event preparation, vendors and reviews — and every change is audited.",
+    features: [
+      {
+        title: "Public website",
+        items: [
+          "Venue, stages and décor, events, menus and gallery with video reels",
+          "Google rating and real guest reviews",
+          "WhatsApp inquiry and booking calls to action",
+          "Search-engine metadata, structured data and sitemap",
+        ],
+      },
+      {
+        title: "Booking and customer portal",
+        items: [
+          "Live availability of dates and Day / Night slots",
+          "Booking requests from verified accounts (email or Google sign-in)",
+          "Booking status timeline, change and cancellation requests",
+          "Quotations, payment history and receipt PDFs",
+          "In-app notifications and reviews of completed events",
+        ],
+      },
+      {
+        title: "Admin panel",
+        items: [
+          "Dashboard with new-request alerts, booking review and staff-created bookings",
+          "Calendar in month, week and day views",
+          "Payments (cash, bank, cheque), voids with a reason, numbered quotations and receipts",
+          "Event sheets with preparation checklist, status and vendor assignments",
+          "Communication centre with prepared WhatsApp messages",
+          "Review moderation, customers, reports and versioned business settings",
+        ],
+      },
+    ],
+    verifiedBy: "Checked against the source code and the live site. The repository is private.",
+    engineering: [
+      "Firestore transactions enforce one booking per date, hall and slot, and re-check the balance before each payment — two admins can't double-book a slot or overpay a booking.",
+      "Issued quotations and receipts are immutable snapshots; payments are voided with a reason, never deleted, and every admin change is written to an audit log.",
+      "Super Admin access comes from a server-set role; payments, prices and cancellations require a fresh sign-in within 15 minutes, with optional TOTP two-step sign-in.",
+      "Nonce-based Content Security Policy, secure httpOnly session cookies and rate limits on sign-in, availability and booking endpoints.",
+      "Booking-engine unit tests plus Firestore and security-rules tests on the Firebase emulator.",
+    ],
+    outcome:
+      "Live at sadiqpearlmarquee.com, built in phases: booking engine, customer portal, admin panel, payments and quotations, event operations, notifications, reviews and security hardening.",
+    tier: "featured",
+  },
+  {
     slug: "sk-web-studio-lead-engine",
     title: "SK Web Studio Lead Engine",
     kind: "Lead discovery and qualification system",
@@ -308,11 +388,11 @@ export const projects: Project[] = [
     ],
     cover: {
       src: "/images/work/italian-shoes.webp",
-      alt: "Italian Shoes storefront with an editorial headline and 3D shoe hero",
-      caption: "Storefront home page",
+      alt: "Italian Shoes storefront with an editorial headline and an interactive 3D sneaker on a pedestal",
+      caption: "Storefront home page with the interactive 3D product hero",
       source: "italian-shoes.vercel.app",
-        width: W,
-      height: H,
+      width: 1440,
+      height: 656,
     },
     mobile: { src: "/images/work/italian-shoes-mobile.webp", alt: "Italian Shoes storefront on a phone", caption: "Storefront on mobile", source: "italian-shoes.vercel.app", width: 585, height: 1266 },
     highlights: ["Server-priced checkout", "Admin panel", "3D product hero"],
@@ -396,7 +476,7 @@ export const projects: Project[] = [
       },
     ],
     verifiedBy: "Checked against the live site and the public repository.",
-    tier: "featured",
+    tier: "more",
   },
   {
     slug: "autofixhub",
@@ -797,8 +877,8 @@ export const faqs = [
 // ---------------------------------------------------------------------------
 
 export const stats = [
-  { value: 8, suffix: "", label: "Projects shipped", note: "Web platforms, stores, tools and a mobile app" },
-  { value: 6, suffix: "", label: "Live deployments", note: "Open any of them today" },
+  { value: projects.length, suffix: "", label: "Projects shipped", note: "Platforms, stores, venue systems and a mobile app" },
+  { value: projects.filter((p) => p.status === "Live").length, suffix: "", label: "Live deployments", note: "Open any of them today" },
   { value: 4, suffix: "", label: "Role portals", note: "In the Allied school platform" },
   { value: 240, suffix: "+", label: "Automated tests", note: "In the Lead Engine alone" },
 ];
